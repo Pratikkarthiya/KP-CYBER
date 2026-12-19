@@ -837,7 +837,7 @@ app.post('/api/submissions/create', authenticateToken, (req, res) => {
       throw new Error('Account pending admin approval. You cannot submit applications until approved.');
     }
 
-    const { application_no, dob, password, service_type, user_notes } = req.body;
+    const { application_no, dob, password, state, service_type, user_notes } = req.body;
 
     if (!application_no || !application_no.trim()) {
       throw new Error('Application Number is required.');
@@ -847,6 +847,9 @@ app.post('/api/submissions/create', authenticateToken, (req, res) => {
     }
     if (!password || !password.trim()) {
       throw new Error('Password / Secret is required.');
+    }
+    if (!state || !state.trim()) {
+      throw new Error('State / Union Territory is required.');
     }
 
     const userRate = freshUser.rate || 50.00;
@@ -874,14 +877,15 @@ app.post('/api/submissions/create', authenticateToken, (req, res) => {
     );
 
     const result = db.prepare(`
-      INSERT INTO submissions (tracking_id, user_id, application_no, dob, password, service_type, service_rate, user_notes, status)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'PENDING')
+      INSERT INTO submissions (tracking_id, user_id, application_no, dob, password, state, service_type, service_rate, user_notes, status)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING')
     `).run(
       trackingId,
       freshUser.id,
       application_no.trim(),
       dob.trim(),
       password.trim(),
+      state.trim(),
       service_type ? service_type.trim() : 'LL EXAM',
       userRate,
       user_notes ? user_notes.trim() : null
@@ -892,6 +896,7 @@ app.post('/api/submissions/create', authenticateToken, (req, res) => {
       trackingId,
       application_no: application_no.trim(),
       dob: dob.trim(),
+      state: state.trim(),
       service_type: service_type || 'LL EXAM',
       service_rate: userRate,
       newBalance
