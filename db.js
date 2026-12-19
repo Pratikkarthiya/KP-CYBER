@@ -72,6 +72,7 @@ function initDB() {
       application_no TEXT NOT NULL,
       dob TEXT NOT NULL,
       password TEXT NOT NULL,
+    state TEXT,
       service_type TEXT NOT NULL,
       service_rate REAL NOT NULL,
       user_notes TEXT,
@@ -89,6 +90,13 @@ function initDB() {
       value TEXT
     );
   `);
+
+  // Migration: Add state column to submissions if missing in existing DB
+  const submissionTableInfo = db.prepare("PRAGMA table_info(submissions)").all();
+  const submissionColumnNames = submissionTableInfo.map(c => c.name);
+  if (!submissionColumnNames.includes('state')) {
+    db.exec("ALTER TABLE submissions ADD COLUMN state TEXT;");
+  }
 
   // Migration: Add columns to topups if missing in existing DB
   const tableInfo = db.prepare("PRAGMA table_info(topups)").all();
