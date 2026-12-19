@@ -59,6 +59,7 @@ CREATE TABLE IF NOT EXISTS submissions (
   application_no TEXT NOT NULL,
   dob TEXT NOT NULL,
   password TEXT NOT NULL,
+  state TEXT,
   service_type TEXT NOT NULL,
   service_rate REAL NOT NULL,
   user_notes TEXT,
