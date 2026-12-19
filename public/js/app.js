@@ -581,11 +581,12 @@ async function handleApplicationSubmit(e) {
   const appNo = document.getElementById('sub-app-no').value.trim();
   const dob = document.getElementById('sub-dob').value.trim();
   const password = document.getElementById('sub-password').value.trim();
+  const state = document.getElementById('sub-state').value.trim();
   const serviceType = document.getElementById('sub-service-type').value;
   const userNotes = document.getElementById('sub-notes').value.trim();
 
-  if (!appNo || !dob || !password) {
-    showToast('Please fill all required fields (Application No, DOB & Password)', 'warning');
+  if (!appNo || !dob || !password || !state) {
+    showToast('Please fill all required fields (Application No, DOB, Password & State)', 'warning');
     return;
   }
 
@@ -608,6 +609,7 @@ async function handleApplicationSubmit(e) {
         application_no: appNo,
         dob,
         password,
+        state,
         service_type: serviceType,
         user_notes: userNotes
       })
