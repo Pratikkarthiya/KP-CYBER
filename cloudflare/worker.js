@@ -294,9 +294,9 @@ export default {
         await db.prepare('UPDATE users SET wallet_balance = ? WHERE id = ?').bind(newBal, user.id).run();
 
         await db.prepare(`
-          INSERT INTO submissions (tracking_id, user_id, application_no, dob, password, service_type, service_rate, user_notes)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        `).bind(trackingId, user.id, data.application_no || '', data.dob || '', data.password || '', data.service_type || 'General', rate, data.user_notes || '').run();
+          INSERT INTO submissions (tracking_id, user_id, application_no, dob, password, state, service_type, service_rate, user_notes)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `).bind(trackingId, user.id, data.application_no || '', data.dob || '', data.password || '', data.state || '', data.service_type || 'General', rate, data.user_notes || '').run();
 
         await db.prepare(`
           INSERT INTO wallet_transactions (user_id, type, amount, balance_after, category, reference_id, description)
